@@ -13,7 +13,7 @@ for filename in pdf_files:
             page_text = page.extract_text()
             if page_text:
                 text += page_text + "\n"
-    # Sauvegarde le texte dans un fichier .txt pour chaque PDF
+    
     txt_path = os.path.join(folder, filename.replace('.pdf', '.txt'))
     with open(txt_path, "w", encoding="utf-8") as f:
         f.write(text)

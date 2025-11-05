@@ -4,7 +4,6 @@ from langchain_community.embeddings import HuggingFaceEmbeddings
 from langchain_community.llms import Ollama
 import os
 
-# 1. Charger le texte
 folder = "lois_burkina"
 txt_files = [f for f in os.listdir(folder) if f.endswith('.txt')]
 
@@ -15,22 +14,17 @@ for txt_file in txt_files:
 
 print(f"Texte chargé : {len(all_text)} caractères")
 
-# 2. Découper en chunks
 splitter = RecursiveCharacterTextSplitter(chunk_size=500, chunk_overlap=50)
 chunks = splitter.split_text(all_text)
 print(f"Nombre de chunks : {len(chunks)}")
-
-# 3. Créer embeddings et indexer
 print("Création des embeddings...")
 embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/distiluse-base-multilingual-cased-v2")
 vectorstore = Chroma.from_texts(chunks, embeddings, persist_directory="./chroma_db")
 print("Base vectorielle créée !")
 
-# 4. LLM Ollama
-llm = Ollama(model="llama3", temperature=0.1)
 
-# 5. Chatbot simple
-print("\n🤖 Assistant IA - Droits du Travail au Burkina Faso")
+llm = Ollama(model="llama3", temperature=0.1)
+print("\n Assistant IA - Droits du Travail au Burkina Faso")
 print("Tape 'exit' pour quitter\n")
 
 while True:
@@ -38,11 +32,11 @@ while True:
     if question.lower() == 'exit':
         break
     
-    # Recherche les documents pertinents
+    
     docs = vectorstore.similarity_search(question, k=3)
     context = "\n".join([doc.page_content for doc in docs])
     
-    # Crée le prompt
+    
     prompt = f"""Tu es un assistant expert sur les droits du travail au Burkina Faso.
 Réponds à la question en te basant UNIQUEMENT sur le texte fourni.
 
@@ -53,6 +47,6 @@ Question: {question}
 
 Réponse:"""
     
-    print("⏳ En train de réfléchir...")
+    print("En train de réfléchir...")
     response = llm.invoke(prompt)
-    print(f"\n🤖 Assistant : {response}\n")
+    print(f"\n Assistant : {response}\n")
