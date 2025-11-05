@@ -1,0 +1,14 @@
+
+## Utilisation
+
+Pose des questions sur les droits du travail au Burkina Faso. L'IA répondra en se basant uniquement sur le Code du Travail fourni.
+
+Exemples :
+- "Quels sont mes droits ?"
+- "C'est quoi un contrat à durée déterminée ?"
+- "Qu'est-ce que la discrimination au travail ?"
+
+Tape "exit" pour quitter.
+
+## Auteur
+Créé pour le hackathon 🚀
